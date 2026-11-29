@@ -227,6 +227,13 @@ public class PmsProductServiceImpl implements PmsProductService {
         if (productQueryParam.getProductCategoryId() != null) {
             criteria.andProductCategoryIdEqualTo(productQueryParam.getProductCategoryId());
         }
+        if (productQueryParam.getMinPrice() != null) {
+            criteria.andPriceGreaterThanOrEqualTo(productQueryParam.getMinPrice());
+        }
+
+        if (productQueryParam.getMaxPrice() != null) {
+            criteria.andPriceLessThanOrEqualTo(productQueryParam.getMaxPrice());
+        }
         return productMapper.selectByExample(productExample);
     }
 

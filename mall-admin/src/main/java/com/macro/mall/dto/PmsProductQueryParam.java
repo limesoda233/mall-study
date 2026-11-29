@@ -4,6 +4,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import java.math.BigDecimal;
+
 /**
  * 商品查询参数
  * Created by macro on 2018/4/27.
@@ -23,4 +25,8 @@ public class PmsProductQueryParam {
     private Long productCategoryId;
     @Schema(title = "商品品牌编号")
     private Long brandId;
+    @Schema(title = "最小价格")
+    private BigDecimal minPrice;
+    @Schema(title = "最大价格")
+    private BigDecimal maxPrice;
 }
