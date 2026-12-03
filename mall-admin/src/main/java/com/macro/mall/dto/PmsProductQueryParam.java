@@ -1,6 +1,7 @@
 package com.macro.mall.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.DecimalMin;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -26,7 +27,9 @@ public class PmsProductQueryParam {
     @Schema(title = "商品品牌编号")
     private Long brandId;
     @Schema(title = "最小价格")
+    @DecimalMin(value = "0", message = "不能小于0")
     private BigDecimal minPrice;
     @Schema(title = "最大价格")
+    @DecimalMin(value = "0", message = " 不能小于0")
     private BigDecimal maxPrice;
 }
